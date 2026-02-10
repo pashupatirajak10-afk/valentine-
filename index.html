@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffb6d5,#e9c6ff);
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+}
+
+/* floating hearts */
+.heart{
+    position:absolute;
+    color:#ff4d6d;
+    font-size:18px;
+    animation:fall linear infinite;
+    opacity:.6;
+}
+@keyframes fall{
+    from{transform:translateY(-10vh)}
+    to{transform:translateY(110vh)}
+}
+
+.card{
+    width:340px;
+    background:#fff;
+    border-radius:28px;
+    padding:28px 22px;
+    text-align:center;
+    box-shadow:0 20px 45px rgba(0,0,0,.25);
+    animation:pop .8s ease;
+    position:relative;
+    z-index:2;
+}
+
+@keyframes pop{
+    from{transform:scale(.7);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+
+h1{
+    color:#ff2f92;
+    font-size:34px;
+    margin-bottom:8px;
+    text-shadow:0 0 12px rgba(255,47,146,.4);
+}
+
+.cat{
+    font-size:95px;
+    margin:12px 0;
+    animation:float 2s infinite ease-in-out;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-12px)}
+}
+
+.question{
+    font-size:22px;
+    color:#ff4d4d;
+    margin:15px 0;
+    transition:.3s;
+}
+
+.buttons{
+    display:flex;
+    justify-content:space-around;
+    margin-top:22px;
+}
+
+button{
+    border:none;
+    border-radius:35px;
+    padding:15px 24px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.35s ease;
+}
+
+#yes{
+    background:linear-gradient(135deg,#2ecc71,#27ae60);
+    color:#fff;
+    box-shadow:0 0 15px rgba(46,204,113,.6);
+}
+
+#no{
+    background:linear-gradient(135deg,#ff5f6d,#e74c3c);
+    color:#fff;
+}
+
+/* love screen */
+.love{
+    display:none;
+}
+
+.love h2{
+    color:#ff2f92;
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.penguin{
+    font-size:105px;
+    animation:float 2s infinite;
+}
+
+.love p{
+    color:#666;
+    font-style:italic;
+}
+
+/* footer */
+.footer{
+    margin-top:18px;
+    font-size:12px;
+    color:#aaa;
+    letter-spacing:1px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="step1">
+    <h1>Sheetal</h1>
+    <div class="cat">😻💖</div>
+
+    <div class="question" id="question">
+        Will you be my Valentine?
+    </div>
+
+    <div class="buttons">
+        <button id="yes">Yes 💖</button>
+        <button id="no">Are you sure?</button>
+    </div>
+</div>
+
+<div class="card love" id="love">
+    <h2>Yay! I love you ❤️</h2>
+    <div class="penguin">🐧💙🐧</div>
+    <p>(I knew you'd say yes!)</p>
+    <div class="footer">Create by Pashupati</div>
+</div>
+
+<script>
+/* hearts background */
+function createHeart(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(4+Math.random()*4)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+}
+setInterval(createHeart,300);
+
+let texts=["Think again 😏","Please 🥺","Really sure? 😢"];
+let index=0;
+let yesSize=1;
+
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+const question=document.getElementById("question");
+
+noBtn.onclick=()=>{
+    if(index<texts.length){
+        question.innerText=texts[index];
+        index++;
+        yesSize+=0.25;
+        yesBtn.style.transform=`scale(${yesSize})`;
+    }else{
+        noBtn.style.display="none";
+        question.innerText="Only YES looks perfect ❤️";
+        yesBtn.style.transform="scale(1.7)";
+    }
+};
+
+yesBtn.onclick=()=>{
+    document.getElementById("step1").style.display="none";
+    document.getElementById("love").style.display="block";
+};
+</script>
+
+</body>
+</html>
